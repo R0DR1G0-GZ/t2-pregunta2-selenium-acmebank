@@ -49,4 +49,12 @@ class LoginAcmeBankTest {
         String mensaje = driver.findElement(By.id("mensaje")).getText();
         assertEquals("Credenciales inválidas", mensaje);
     }
+
+    @Test
+    void escenario3_camposVacios() {
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje")).getText();
+        assertEquals("Todos los campos son obligatorios", mensaje);
+    }
 }
