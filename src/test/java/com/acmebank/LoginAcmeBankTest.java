@@ -4,6 +4,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.junit.jupiter.api.AfterEach;
 
 import java.time.Duration;
 
@@ -56,5 +57,12 @@ class LoginAcmeBankTest {
 
         String mensaje = driver.findElement(By.id("mensaje")).getText();
         assertEquals("Todos los campos son obligatorios", mensaje);
+    }
+
+    @AfterEach
+    void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
     }
 }
