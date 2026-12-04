@@ -1,5 +1,5 @@
 package com.acmebank;
-
+import org.openqa.selenium.By;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
@@ -28,5 +28,15 @@ class LoginAcmeBankTest {
     @Test
     void configuracion_paginaCargada() {
         assertEquals("ACME Bank - Login", driver.getTitle());
+    }
+
+    @Test
+    void escenario1_loginExitoso() {
+        driver.findElement(By.id("username")).sendKeys("admin");
+        driver.findElement(By.id("password")).sendKeys("12345");
+        driver.findElement(By.id("loginBtn")).click();
+
+        String mensaje = driver.findElement(By.id("mensaje")).getText();
+        assertEquals("Bienvenido, admin", mensaje);
     }
 }
